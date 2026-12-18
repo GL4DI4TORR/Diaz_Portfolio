@@ -1,4 +1,22 @@
 <?php
+if (getenv('VERCEL') === '1') {
+	$adminUser = getenv('ADMIN_USER');
+	$adminPassword = getenv('ADMIN_PASSWORD');
+
+	if ($adminUser === false || $adminUser === '' || $adminPassword === false || $adminPassword === '') {
+		http_response_code(503);
+		exit('Admin access is not configured. Set ADMIN_USER and ADMIN_PASSWORD in the Vercel project settings.');
+	}
+
+	$providedUser = $_SERVER['PHP_AUTH_USER'] ?? '';
+	$providedPassword = $_SERVER['PHP_AUTH_PW'] ?? '';
+	if (!hash_equals($adminUser, $providedUser) || !hash_equals($adminPassword, $providedPassword)) {
+		header('WWW-Authenticate: Basic realm="Portfolio admin"');
+		http_response_code(401);
+		exit('Authentication required.');
+	}
+}
+
 require_once __DIR__ . '/api/db.php';
 
 $message = '';

@@ -1,29 +1,29 @@
 # Diaz Novi Portfolio
 
-## Deploy on Vercel
+## Netlify deployment
 
-This project uses PHP and MySQL. The root `Dockerfile` runs it with FrankenPHP on Vercel; the container configuration is included in this repository.
+Netlify serves the static frontend from `public/` and runs the API from `netlify/functions/`. The original PHP pages remain in the repository for local XAMPP use; Netlify does not execute them.
 
-1. Create a hosted MySQL database that accepts connections from your Vercel deployment.
-2. Import `resume.sql` into the empty database. It drops and recreates the portfolio tables, so do not import it into a database with data you need to keep. If your provider does not allow `CREATE DATABASE` or `USE`, remove those first two SQL statements before importing.
-3. In Vercel, open **Project Settings → Environment Variables** and add:
+1. Import the repository into Netlify with the repository root as the base directory. `netlify.toml` configures the build command and publish directory.
+2. In the TiDB Cloud console, use the existing `resume` database and import `resume.sql` if its tables are not already present. The script drops and recreates the tables, so run it only against an empty database or after backing up data.
+3. In **Netlify Project configuration → Environment variables**, add the TiDB connection variables below. Set their scope to **Functions** (or all scopes):
 
    | Name | Value |
    | --- | --- |
-   | `DB_HOST` | Database hostname from your provider |
-   | `DB_PORT` | Database port (usually `3306`) |
-   | `DB_NAME` | Database name |
-   | `DB_USER` | Database username |
-   | `DB_PASSWORD` | Database password |
-   | `ADMIN_USER` | Username for `/admin.php` |
-   | `ADMIN_PASSWORD` | A strong, unique password for `/admin.php` |
+   | `TIDB_HOST` | TiDB cluster hostname |
+   | `TIDB_PORT` | TiDB cluster port (usually `4000`) |
+   | `TIDB_USER` | TiDB username |
+   | `TIDB_PASSWORD` | TiDB password |
+   | `TIDB_DATABASE` | `resume` |
+   | `ADMIN_USER` | A username for `/admin.html` |
+   | `ADMIN_PASSWORD` | A strong, unique password for `/admin.html` |
 
-   Add these to the **Production** environment (and Preview if needed), then redeploy. Keep the database credentials private; do not put them in Git.
-4. If Vercel does not detect the `Dockerfile` automatically, set the project's Framework Preset to **Container**. The Caddyfile listens on port 80 by default.
-5. Visit the production domain. The portfolio should load from `/`; `/admin.php` asks for the admin credentials using the browser's sign-in prompt.
+   The function also accepts `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME`. TiDB connections use TLS 1.2 or newer. Do not commit credentials or paste them into chat.
+4. Deploy the site. The profile image upload is stored in Netlify Blobs; no database or filesystem upload directory is needed for new uploads.
+5. Visit `/` for the portfolio and `/admin.html` to sign in and manage content.
 
-For local XAMPP use, the database settings still default to `localhost`, database `resume`, user `root`, and an empty password.
+`npm run build` copies the shared stylesheet and existing images into the static publish directory. `npm test` checks the API's configuration and admin-access guards.
 
-### Upload storage
+## Local XAMPP
 
-The existing profile images are included in the container. New images uploaded through the admin page are written to the container filesystem, which Vercel does not guarantee to persist across instances or deployments. Configure durable object storage (for example Vercel Blob) before relying on profile-image uploads in production.
+The original `index.php` and `admin.php` remain available for local XAMPP development, using the `resume` database on `localhost`.

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Novi Diaz's online portfolio and resume.">
+	<title>Novi Diaz | Resume Portfolio</title>
+	<link rel="stylesheet" href="/style.css">
+	<script src="/app.js" defer></script>
+</head>
+<body>
+	<header class="site-header" id="top">
+		<div class="container header-content">
+			<a class="logo" href="#top"><span class="logo-mark">ND</span><span class="logo-name">Novi Diaz<span class="logo-dot">.</span></span></a>
+			<nav aria-label="Main navigation">
+				<a href="#about">About</a>
+				<a href="#skills">Skills</a>
+				<a href="#projects">Projects</a>
+				<a href="#contact">Contact</a>
+				<a class="nav-admin" href="/admin.html">Manage site <span aria-hidden="true">↗</span></a>
+			</nav>
+		</div>
+	</header>
+
+	<p class="container error-message site-error" id="site-error" role="alert" hidden></p>
+	<main>
+		<section class="hero">
+			<div class="container hero-layout">
+				<div class="hero-content">
+					<p class="eyebrow"><span class="availability-dot"></span> ONLINE PORTFOLIO <span class="eyebrow-divider">/</span> RESUME</p>
+					<h1><span id="profile-name">Loading portfolio…</span><span class="hero-period">.</span></h1>
+					<p class="role" id="profile-title"></p>
+					<p class="intro" id="profile-summary"></p>
+					<div class="hero-actions">
+						<a class="button" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+						<a class="hero-text-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
+					</div>
+					<div class="hero-meta"><span>BASED IN</span><strong id="contact-location-hero"></strong></div>
+				</div>
+				<div class="hero-art" aria-label="Profile portrait">
+					<div class="art-orbit orbit-one"></div>
+					<div class="art-orbit orbit-two"></div>
+					<div class="art-stamp">DESIGN<br>BUILD<br>REPEAT<span>✳</span></div>
+					<div class="portrait-frame">
+						<img id="profile-image" alt="" class="hero-image" hidden>
+						<div class="portrait-placeholder" id="profile-placeholder" aria-hidden="true">N</div>
+					</div>
+					<p class="art-caption"><span>01</span> CREATIVE MIND / DEVELOPER</p>
+				</div>
+			</div>
+			<div class="hero-bottom container"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 06</span></div>
+		</section>
+
+		<section id="about" class="section">
+			<div class="container two-columns">
+				<div>
+					<p class="section-label">01 / ABOUT ME</p>
+					<h2 class="display-heading" id="about-title"></h2>
+				</div>
+				<div class="section-copy">
+					<p id="about-text"></p>
+					<p>I’m drawn to thoughtful interfaces, useful ideas, and the little details that make a digital experience feel human.</p>
+					<a class="inline-link" href="#contact">Let’s make something meaningful <span aria-hidden="true">↗</span></a>
+				</div>
+			</div>
+		</section>
+
+		<section id="skills" class="section section-light">
+			<div class="container">
+				<div class="skills-heading">
+					<div>
+						<p class="section-label">02 / THE TOOLKIT</p>
+						<h2 class="display-heading">Curious by nature.<br><span>Always learning.</span></h2>
+					</div>
+					<p class="skills-note">A growing collection of tools I use to turn ideas into useful things.</p>
+				</div>
+				<div class="skills-list" id="skills-list"></div>
+			</div>
+		</section>
+
+		<section id="projects" class="section">
+			<div class="container">
+				<div class="section-heading">
+					<div>
+						<p class="section-label">03 / SELECTED WORK</p>
+						<h2 class="display-heading">Made with curiosity<span class="hero-period">.</span></h2>
+					</div>
+					<p class="section-aside"><strong id="project-count">0</strong> projects <span>— a few things I’ve been working on.</span></p>
+				</div>
+				<div class="project-grid" id="project-grid"></div>
+			</div>
+		</section>
+
+		<section id="resume" class="section section-light">
+			<div class="container resume-columns">
+				<div>
+					<p class="section-label">04 / EDUCATION</p>
+					<div id="education-list"></div>
+				</div>
+				<div>
+					<p class="section-label">05 / EXPERIENCE</p>
+					<div id="experience-list"></div>
+				</div>
+			</div>
+		</section>
+
+		<section id="contact" class="contact-section">
+			<div class="container contact-content">
+				<div>
+					<p class="section-label">06 / GET IN TOUCH</p>
+					<h2 class="display-heading">Have a good<br>idea? <span>Let’s talk.</span></h2>
+				</div>
+				<div class="contact-details">
+					<p class="contact-note">Open to new ideas, good conversations, and opportunities to grow.</p>
+					<p class="contact-location"><span>BASED IN</span><span id="contact-location"></span></p>
+					<p id="contact-phone"></p>
+					<a class="email-link" id="contact-email" href="#"> <span aria-hidden="true">↗</span></a>
+					<div class="social-links" id="social-links"></div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="container footer-content">
+			<p><span class="footer-mark">ND</span> <span id="footer-name">Novi Diaz</span> <span class="footer-divider">/</span> PERSONAL ONLINE RESUME</p>
+			<a href="#top">BACK TO TOP ↑</a>
+			<p>&copy; <span id="copyright-year"></span></p>
+		</div>
+	</footer>
+</body>
+</html>

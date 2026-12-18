@@ -1286,3 +1286,19 @@ footer {
 		transition-duration: 0.01ms !important;
 	}
 }
+
+[hidden] {
+	display: none !important;
+}
+
+.site-error {
+	margin-top: 20px;
+}
+
+.admin-login {
+	max-width: 760px;
+}
+
+#admin-content > .button {
+	margin-bottom: 12px;
+}

@@ -1,0 +1,4 @@
+node_modules/
+.netlify/
+public/style.css
+public/uploads/

@@ -1,0 +1,13 @@
+{
+  "name": "diaz-novi-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.14",
+    "mysql2": "^3.27.0"
+  }
+}

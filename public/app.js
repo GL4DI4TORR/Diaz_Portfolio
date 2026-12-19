@@ -45,26 +45,25 @@ function renderProjects(projects) {
 	const grid = byId("project-grid");
 	grid.replaceChildren();
 	projects.forEach((project, index) => {
-		const card = document.createElement("article");
-		card.className = "project-card";
+		const linkUrl = safeWebUrl(project.project_link || "");
+		const card = document.createElement(linkUrl ? "a" : "article");
+		card.className = `project-card${linkUrl ? " project-link" : ""}`;
+		if (linkUrl) {
+			card.href = linkUrl;
+			card.target = "_blank";
+			card.rel = "noopener noreferrer";
+			card.setAttribute("aria-label", `View ${project.project_title} project (opens in a new tab)`);
+		}
 
 		const top = document.createElement("div");
 		top.className = "project-card-top";
 		const number = document.createElement("p");
 		number.className = "project-number";
 		number.textContent = `PROJECT / ${String(index + 1).padStart(2, "0")}`;
-		const linkUrl = safeWebUrl(project.project_link || "");
-		const arrow = document.createElement(linkUrl ? "a" : "span");
-		arrow.className = `project-arrow${linkUrl ? " project-link" : ""}`;
+		const arrow = document.createElement("span");
+		arrow.className = "project-arrow";
 		arrow.textContent = "↗";
-		if (linkUrl) {
-			arrow.href = linkUrl;
-			arrow.target = "_blank";
-			arrow.rel = "noopener noreferrer";
-			arrow.setAttribute("aria-label", `View ${project.project_title} project`);
-		} else {
-			arrow.setAttribute("aria-hidden", "true");
-		}
+		arrow.setAttribute("aria-hidden", "true");
 		top.append(number, arrow);
 
 		const content = document.createElement("div");
